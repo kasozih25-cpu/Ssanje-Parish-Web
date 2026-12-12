@@ -1,12 +1,13 @@
 // ===== Navigation =====
-const navbar = document.getElementById('navbar') as HTMLElement;
-const navToggle = document.getElementById('nav-toggle') as HTMLElement;
-const navLinks = document.getElementById('nav-links') as HTMLElement;
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('nav-toggle') as HTMLButtonElement | null;
+const navLinks = document.getElementById('nav-links');
 const navLinkElements = document.querySelectorAll('.nav-link');
-const navOverlay = document.getElementById('nav-overlay') as HTMLElement;
+const navOverlay = document.getElementById('nav-overlay');
 
 // Scroll effect for navbar
 window.addEventListener('scroll', () => {
+  if (!navbar) return;
   if (window.scrollY > 50) {
     navbar.classList.add('scrolled');
   } else {
@@ -16,27 +17,41 @@ window.addEventListener('scroll', () => {
 });
 
 // Mobile menu toggle
-function openMobileMenu() {
-  navToggle.classList.add('active');
-  navLinks.classList.add('open');
-  if (navOverlay) navOverlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
+function setMobileMenuOpen(isOpen: boolean): void {
+  if (!navToggle || !navLinks) return;
+
+  navToggle.type = 'button';
+  navToggle.setAttribute('aria-controls', navLinks.id);
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  navToggle.classList.toggle('active', isOpen);
+  navLinks.classList.toggle('open', isOpen);
+  navLinks.setAttribute('aria-hidden', String(!isOpen && window.matchMedia('(max-width: 768px)').matches));
+  navLinks.inert = !isOpen && window.matchMedia('(max-width: 768px)').matches;
+  if (navOverlay) navOverlay.classList.toggle('active', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
-function closeMobileMenu() {
-  navToggle.classList.remove('active');
-  navLinks.classList.remove('open');
-  if (navOverlay) navOverlay.classList.remove('active');
-  document.body.style.overflow = '';
+function openMobileMenu(): void {
+  if (!navToggle || !navLinks) return;
+  setMobileMenuOpen(true);
+  navLinks.querySelector<HTMLAnchorElement>('.nav-link')?.focus();
 }
 
-navToggle.addEventListener('click', () => {
-  if (navLinks.classList.contains('open')) {
-    closeMobileMenu();
-  } else {
-    openMobileMenu();
-  }
-});
+function closeMobileMenu(): void {
+  if (!navToggle || !navLinks) return;
+  setMobileMenuOpen(false);
+}
+
+if (navToggle && navLinks) {
+  setMobileMenuOpen(false);
+  navToggle.addEventListener('click', () => {
+    if (navLinks.classList.contains('open')) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+}
 
 // Close mobile menu on overlay click
 if (navOverlay) {
@@ -45,23 +60,36 @@ if (navOverlay) {
 
 // Close mobile menu on link click
 navLinkElements.forEach(link => {
-  link.addEventListener('click', () => {
-    closeMobileMenu();
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 // Close mobile menu on bottom nav link click
 const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
 bottomNavLinks.forEach(link => {
-  link.addEventListener('click', () => {
-    closeMobileMenu();
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 // Close mobile menu on Escape key
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+  if (e.key === 'Escape' && navLinks?.classList.contains('open')) {
     closeMobileMenu();
+    navToggle?.focus();
+  }
+});
+
+/*
+ * Keep menu state synchronized when switching between the mobile drawer and
+ * desktop navigation, where the links are always visible.
+ */
+const mobileNavigationQuery = window.matchMedia('(max-width: 768px)');
+mobileNavigationQuery.addEventListener('change', event => {
+  if (navLinks && navToggle) {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navLinks.classList.remove('open');
+    navLinks.setAttribute('aria-hidden', String(event.matches));
+    navLinks.inert = event.matches;
+    if (navOverlay) navOverlay.classList.remove('active');
+    document.body.style.overflow = '';
   }
 });
 

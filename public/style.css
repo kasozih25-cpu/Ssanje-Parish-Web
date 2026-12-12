@@ -3525,15 +3525,19 @@ input, textarea, select {
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: 85%;
     max-width: 320px;
     height: 100vh;
+    height: 100dvh;
     background: white;
     flex-direction: column;
     padding: 80px 24px 24px;
     box-shadow: -4px 0 24px rgba(0,0,0,0.12);
-    transition: var(--transition);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
     gap: 4px;
     z-index: 1001;
     overflow-y: auto;
@@ -3541,7 +3545,10 @@ input, textarea, select {
   }
 
   .nav-links.open {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .nav-link {
