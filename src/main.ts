@@ -389,7 +389,7 @@ const activeSliders: Map<HTMLElement, SliderState> = new Map();
 function initGallerySliders(): void {
   const photoGalleries = document.querySelectorAll('.photo-gallery');
   photoGalleries.forEach(gallery => {
-    const grid = gallery.querySelector('.photo-grid');
+    const grid = gallery.querySelector<HTMLElement>('.photo-grid');
     if (!grid) return;
 
     const images = Array.from(grid.querySelectorAll('img')) as HTMLImageElement[];
@@ -728,7 +728,7 @@ function openSearch(): void {
     document.body.appendChild(searchOverlay);
 
     const input = searchOverlay.querySelector<HTMLInputElement>('.search-input')!;
-    const results = searchOverlay.querySelector('.search-results')!;
+    const results = searchOverlay.querySelector<HTMLElement>('.search-results')!;
 
     input.addEventListener('input', () => {
       performSearch(input.value, results);
@@ -870,11 +870,6 @@ function initLazyLoading(): void {
 
 // ===== Keyboard Navigation Shortcuts =====
 function initKeyboardShortcuts(): void {
-  const shortcuts: { key: string; action: () => void; description: string }[] = [
-    { key: '/', action: () => openSearch(), description: 'Open search' },
-    { key: 'Escape', action: () => { closeSearch(); closeLightbox(); closeMobileMenu(); }, description: 'Close overlays' }
-  ];
-
   // Add help overlay
   const helpOverlay = document.createElement('div');
   helpOverlay.className = 'keyboard-help-overlay';
@@ -1007,7 +1002,6 @@ function initDownloadTracking(): void {
   const downloadLinks = document.querySelectorAll<HTMLAnchorElement>('a.doc-download');
   downloadLinks.forEach(link => {
     link.addEventListener('click', () => {
-      const docName = (link.closest('.document-item')?.querySelector('h4') as HTMLElement)?.textContent || 'Document';
       // Visual feedback
       const originalText = link.textContent;
       link.textContent = 'Downloading...';
@@ -1152,7 +1146,7 @@ function initFAQAccordion(): void {
   const faqItems = document.querySelectorAll<HTMLElement>('.faq-item');
   faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
+    const answer = item.querySelector<HTMLElement>('.faq-answer');
     if (!question || !answer) return;
 
     // Add toggle button
@@ -1173,7 +1167,7 @@ function initFAQAccordion(): void {
       faqItems.forEach(other => {
         if (other !== item && other.classList.contains('faq-open')) {
           other.classList.remove('faq-open');
-          const otherAnswer = other.querySelector('.faq-answer') as HTMLElement;
+          const otherAnswer = other.querySelector<HTMLElement>('.faq-answer');
           if (otherAnswer) {
             otherAnswer.style.maxHeight = '0';
           }
@@ -1207,14 +1201,11 @@ function initImageComparison(): void {
 
     const handle = slider.querySelector('.comparison-handle')!;
     let isDragging = false;
-    let position = 50;
-
     function updateSlider(x: number): void {
       const rect = container.getBoundingClientRect();
       let pos = ((x - rect.left) / rect.width) * 100;
       pos = Math.max(0, Math.min(100, pos));
-      position = pos;
-      beforeImg.style.clipPath = `inset(0 0 0 ${pos}%)`;
+      beforeImg!.style.clipPath = `inset(0 0 0 ${pos}%)`;
       slider.style.left = `${pos}%`;
     }
 
@@ -1357,23 +1348,23 @@ function initBreadcrumbs(): void {
 
 // ===== Typewriter Effect for Hero =====
 function initTypewriter(): void {
-  const heroTitle = document.querySelector<HTMLElement>('.hero-title');
-  if (!heroTitle) return;
+  const title = document.querySelector<HTMLElement>('.hero-title');
+  if (!title) return;
 
-  const originalText = heroTitle.textContent || '';
-  heroTitle.textContent = '';
-  heroTitle.style.borderRight = '3px solid var(--gold)';
+  const originalText = title.textContent || '';
+  title.textContent = '';
+  title.style.borderRight = '3px solid var(--gold)';
 
   let i = 0;
   function type(): void {
     if (i < originalText.length) {
-      heroTitle.textContent += originalText.charAt(i);
+      title!.textContent += originalText.charAt(i);
       i++;
       setTimeout(type, 50 + Math.random() * 50);
     } else {
       // Remove cursor after typing
       setTimeout(() => {
-        heroTitle.style.borderRight = 'none';
+        title!.style.borderRight = 'none';
       }, 1000);
     }
   }
@@ -1402,22 +1393,23 @@ function initTooltips(): void {
   let tooltip: HTMLElement | null = null;
 
   tooltipTargets.forEach(target => {
-    target.addEventListener('mouseenter', (e) => {
+    target.addEventListener('mouseenter', () => {
       const text = target.getAttribute('data-tooltip');
       if (!text) return;
 
-      tooltip = document.createElement('div');
-      tooltip.className = 'dynamic-tooltip';
-      tooltip.textContent = text;
-      document.body.appendChild(tooltip);
+      const newTooltip = document.createElement('div');
+      newTooltip.className = 'dynamic-tooltip';
+      newTooltip.textContent = text;
+      tooltip = newTooltip;
+      document.body.appendChild(newTooltip);
 
       const rect = target.getBoundingClientRect();
-      tooltip.style.top = `${rect.top - 40}px`;
-      tooltip.style.left = `${rect.left + rect.width / 2}px`;
-      tooltip.style.transform = 'translateX(-50%)';
+      newTooltip.style.top = `${rect.top - 40}px`;
+      newTooltip.style.left = `${rect.left + rect.width / 2}px`;
+      newTooltip.style.transform = 'translateX(-50%)';
 
       requestAnimationFrame(() => {
-        tooltip.classList.add('tooltip-show');
+        newTooltip.classList.add('tooltip-show');
       });
     });
 
