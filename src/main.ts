@@ -148,6 +148,24 @@ if (mediaTabs.length > 0 && window.location.hash) {
   }
 }
 
+// ===== Auto-select Subject from URL Parameter =====
+const urlParams = new URLSearchParams(window.location.search);
+const subjectParam = urlParams.get('subject');
+const subjectSelect = document.getElementById('subject') as HTMLSelectElement;
+if (subjectParam && subjectSelect) {
+  const option = subjectSelect.querySelector(`option[value="${subjectParam}"]`);
+  if (option) {
+    subjectSelect.value = subjectParam;
+    // Scroll to the form after a short delay
+    setTimeout(() => {
+      const formWrapper = document.querySelector('.contact-form-wrapper');
+      if (formWrapper) {
+        formWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 300);
+  }
+}
+
 // ===== Contact Form =====
 const contactForm = document.getElementById('contact-form') as HTMLFormElement;
 const formStatus = document.getElementById('form-status') as HTMLElement;
@@ -305,24 +323,27 @@ function updateLightboxContent(): void {
   lightboxCaption.textContent = `${img.alt} (${currentLightboxIndex + 1}/${currentLightboxImages.length})`;
 }
 
-// Attach lightbox to all gallery images
+// Attach lightbox to all page images, including images added by gallery sliders
 function initLightbox(): void {
-  const galleryGrids = document.querySelectorAll('.photo-grid');
-  galleryGrids.forEach(grid => {
-    const images = Array.from(grid.querySelectorAll('img')) as HTMLImageElement[];
-    if (images.length === 0) return;
-    images.forEach((img, index) => {
-      img.style.cursor = 'pointer';
-      img.classList.add('lightbox-trigger');
-      img.addEventListener('click', () => {
-        openLightbox(images, index);
-      });
-      // Touch support for mobile
-      img.addEventListener('touchend', (e) => {
-        e.preventDefault();
-        openLightbox(images, index);
-      });
-    });
+  document.querySelectorAll<HTMLImageElement>('img:not(.lightbox-image)').forEach(img => {
+    img.classList.add('lightbox-trigger');
+  });
+
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const img = event.target.closest('img');
+    if (!img || img.closest('.lightbox-overlay')) return;
+
+    const imageGroup = img.closest('.photo-grid, .project-director-photos, .photo-slider-track');
+    const images = imageGroup
+      ? Array.from(imageGroup.querySelectorAll('img')) as HTMLImageElement[]
+      : [img as HTMLImageElement];
+    const index = images.indexOf(img as HTMLImageElement);
+    if (index === -1) return;
+
+    img.classList.add('lightbox-trigger');
+    if (img.closest('a')) event.preventDefault();
+    openLightbox(images, index);
   });
 }
 
@@ -394,7 +415,7 @@ function initGallerySliders(): void {
     images.forEach((_, i) => {
       const dot = document.createElement('span');
       dot.className = `photo-slider-dot${i === 0 ? ' active' : ''}`;
-      dot.addEventListener('click', () => goToSlide(sliderContainer, i));
+      dot.addEventListener('click', () => goToPhotoSlide(sliderContainer, i));
       dotsContainer.appendChild(dot);
     });
     sliderContainer.appendChild(dotsContainer);
@@ -476,7 +497,7 @@ function navigateSlide(container: HTMLElement, direction: number): void {
   updateSliderPosition(container);
 }
 
-function goToSlide(container: HTMLElement, index: number): void {
+function goToPhotoSlide(container: HTMLElement, index: number): void {
   const state = activeSliders.get(container);
   if (!state) return;
   state.currentIndex = index;
@@ -748,7 +769,7 @@ function buildSearchResults(query: string): SearchResult[] {
   const pages: SearchResult[] = [
     { title: 'Home', url: 'index.html', category: 'Page', excerpt: 'Welcome to Ssanje Parish' },
     { title: 'About the Parish', url: 'about.html', category: 'Page', excerpt: 'History, leadership, and parish information' },
-    { title: 'Farm School', url: 'farm-school.html', category: 'Page', excerpt: 'Agricultural training and demonstration farms' },
+    { title: 'Ssanje Agricultural Institute', url: 'farm-school.html', category: 'Page', excerpt: 'Agricultural training and demonstration farms' },
     { title: 'Health Centre Overview', url: 'health-centre-overview.html', category: 'Page', excerpt: 'St. Jude Ssanje Health Centre III' },
     { title: 'Health Centre Services', url: 'health-centre-services.html', category: 'Page', excerpt: 'Medical services and departments' },
     { title: 'Health Centre People', url: 'health-centre-people.html', category: 'Page', excerpt: 'Staff and committee members' },
@@ -1274,7 +1295,7 @@ function initBreadcrumbs(): void {
   const breadcrumbMap: Record<string, { name: string; url: string }> = {
     'index': { name: 'Home', url: 'index.html' },
     'about': { name: 'About', url: 'about.html' },
-    'farm-school': { name: 'Farm School', url: 'farm-school.html' },
+    'farm-school': { name: 'Ssanje Agricultural Institute', url: 'farm-school.html' },
     'health-centre-overview': { name: 'Health Centre', url: 'health-centre-overview.html' },
     'health-centre-services': { name: 'Health Services', url: 'health-centre-services.html' },
     'health-centre-people': { name: 'Health People', url: 'health-centre-people.html' },
@@ -1718,7 +1739,7 @@ function startSlideshow(slides: NodeListOf<HTMLElement>, dots: NodeListOf<HTMLEl
   }
   heroSlideshowInterval = window.setInterval(() => {
     nextSlide(slides, dots);
-  }, 4000); // Change slide every 4 seconds
+  }, 3000); // Change slide every 3 seconds
 }
 
 function resetSlideshowTimer(slides: NodeListOf<HTMLElement>, dots: NodeListOf<HTMLElement>): void {
@@ -1727,7 +1748,7 @@ function resetSlideshowTimer(slides: NodeListOf<HTMLElement>, dots: NodeListOf<H
   }
   heroSlideshowInterval = window.setInterval(() => {
     nextSlide(slides, dots);
-  }, 4000);
+  }, 3000);
 }
 
 // ===== Dynamic Print Styles =====

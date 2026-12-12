@@ -8,7 +8,7 @@
   <title>Media Centre - Ssanje Parish</title>
   <link rel="stylesheet" href="public/style.css">
 </head>
-<body>
+<body class="page-media">
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
@@ -23,7 +23,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="farm-school.html" class="nav-link">Farm School</a></li>
+        <li><a href="farm-school.html" class="nav-link">Agricultural Institute</a></li>
         <li><a href="health-centre-overview.html" class="nav-link">Health Centre</a></li>
         <li><a href="accommodation.html" class="nav-link">Accommodation</a></li>
         <li><a href="organisations.html" class="nav-link">Organisations</a></li>
@@ -40,42 +40,6 @@
   <!-- Mobile Navigation Overlay -->
   <div class="nav-overlay" id="nav-overlay"></div>
 
-  <!-- Quick Info Bar -->
-  <div class="quick-info-bar">
-    <div class="container">
-      <div class="quick-info-grid">
-        <div class="quick-info-item">
-          <span class="qi-icon">🕐</span>
-          <div>
-            <h4>Mass Times</h4>
-            <p>Sunday: 7:00 AM &amp; 6:00 PM</p>
-            <p>Wednesday: 6:00 PM</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">👨‍💼</span>
-          <div>
-            <h4>Parish Priest</h4>
-            <p>Rev. Fr. Lawrence Kakooza</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">📍</span>
-          <div>
-            <h4>Location</h4>
-            <p>Kyotera District, Central Uganda</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">📧</span>
-          <div>
-            <h4>Contact</h4>
-            <p>P. O. Box 165, Kyotera, Uganda</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ===== MEDIA CENTRE SECTION ===== -->
   <section class="media" id="media">
@@ -95,7 +59,7 @@
       <div class="media-content active" id="media-photos">
         <div class="gallery-grid">
           <a href="about.html" class="gallery-item parish-bg">Parish Activities</a>
-          <a href="farm-school.html" class="gallery-item farm-bg">Farm School</a>
+          <a href="farm-school.html" class="gallery-item farm-bg">Ssanje Agricultural Institute</a>
           <a href="health-centre-overview.html" class="gallery-item health-bg">Health Centre</a>
           <a href="accommodation.html" class="gallery-item accommodation-bg">Parish Guest Inn</a>
           <a href="about.html" class="gallery-item community-bg">Community Events</a>
@@ -106,70 +70,53 @@
       </div>
 
       <div class="media-content" id="media-videos">
-        <div class="video-grid">
-          <div class="video-item">
-            <div class="video-placeholder">▶</div>
-            <h4>Parish Annual Celebration</h4>
-            <p>Highlights from our annual parish feast day celebration.</p>
-          </div>
-          <div class="video-item">
-            <div class="video-placeholder">▶</div>
-            <h4>Farm School Training</h4>
-            <p>Students learning practical agricultural skills.</p>
-          </div>
-          <div class="video-item">
-            <div class="video-placeholder">▶</div>
-            <h4>Health Outreach Program</h4>
-            <p>Community health screening and education.</p>
-          </div>
-        </div>
       </div>
 
       <div class="media-content" id="media-documents">
         <div class="document-list">
           <div class="document-item">
-            <span class="doc-icon">PDF</span>
-            <div class="doc-info">
-              <h4>Ssanje HC111 Master Plan</h4>
-              <p>Master plan document for St. Jude Ssanje Health Centre construction.</p>
-            </div>
-            <div class="doc-actions">
-              <a href="./public/documents/ssanje-hc111-master-plan.pdf" target="_blank" class="doc-view" title="View in browser">View</a>
+            <div class="doc-header">
+              <span class="doc-icon">PDF</span>
+              <div class="doc-info">
+                <h4>Ssanje HC111 Master Plan</h4>
+                <p>Master plan document for St. Jude Ssanje Health Centre construction.</p>
+              </div>
               <a href="./public/documents/ssanje-hc111-master-plan.pdf" download class="doc-download" title="Download file">Download</a>
             </div>
+            <iframe class="doc-embed" src="./public/documents/ssanje-hc111-master-plan.pdf" title="Ssanje HC111 Master Plan" loading="lazy"></iframe>
           </div>
           <div class="document-item">
-            <span class="doc-icon">PDF</span>
-            <div class="doc-info">
-              <h4>Ssanje HC111 Block Impression</h4>
-              <p>Architectural block impression and design overview for the Health Centre.</p>
-            </div>
-            <div class="doc-actions">
-              <a href="./public/documents/ssanje-hc111-block-impression.pdf" target="_blank" class="doc-view" title="View in browser">View</a>
+            <div class="doc-header">
+              <span class="doc-icon">PDF</span>
+              <div class="doc-info">
+                <h4>Ssanje HC111 Block Impression</h4>
+                <p>Architectural block impression and design overview for the Health Centre.</p>
+              </div>
               <a href="./public/documents/ssanje-hc111-block-impression.pdf" download class="doc-download" title="Download file">Download</a>
             </div>
+            <iframe class="doc-embed" src="./public/documents/ssanje-hc111-block-impression.pdf" title="Ssanje HC111 Block Impression" loading="lazy"></iframe>
           </div>
           <div class="document-item">
-            <span class="doc-icon">PDF</span>
-            <div class="doc-info">
-              <h4>Proposed Equipment List — St. Jude Health Centre</h4>
-              <p>List of proposed medical equipment for St. Jude Ssanje Health Centre.</p>
-            </div>
-            <div class="doc-actions">
-              <a href="./public/documents/proposed-equipment-list-st-jude-health-centre.pdf" target="_blank" class="doc-view" title="View in browser">View</a>
+            <div class="doc-header">
+              <span class="doc-icon">PDF</span>
+              <div class="doc-info">
+                <h4>Proposed Equipment List — St. Jude Health Centre</h4>
+                <p>List of proposed medical equipment for St. Jude Ssanje Health Centre.</p>
+              </div>
               <a href="./public/documents/proposed-equipment-list-st-jude-health-centre.pdf" download class="doc-download" title="Download file">Download</a>
             </div>
+            <iframe class="doc-embed" src="./public/documents/proposed-equipment-list-st-jude-health-centre.pdf" title="Proposed Equipment List" loading="lazy"></iframe>
           </div>
           <div class="document-item">
-            <span class="doc-icon">PDF</span>
-            <div class="doc-info">
-              <h4>Priests and Religious — Ssanje Deanery</h4>
-              <p>Directory of priests and religious serving in the Ssanje Deanery.</p>
-            </div>
-            <div class="doc-actions">
-              <a href="./public/documents/priests-and-religious-ssanje-deanary.pdf" target="_blank" class="doc-view" title="View in browser">View</a>
+            <div class="doc-header">
+              <span class="doc-icon">PDF</span>
+              <div class="doc-info">
+                <h4>Priests and Religious — Ssanje Deanery</h4>
+                <p>Directory of priests and religious serving in the Ssanje Deanery.</p>
+              </div>
               <a href="./public/documents/priests-and-religious-ssanje-deanary.pdf" download class="doc-download" title="Download file">Download</a>
             </div>
+            <iframe class="doc-embed" src="./public/documents/priests-and-religious-ssanje-deanary.pdf" title="Priests and Religious Directory" loading="lazy"></iframe>
           </div>
         </div>
       </div>
@@ -186,12 +133,6 @@
           </a>
           <p>John the Baptist Ssanje Catholic Parish — A loving faith community in Kyotera, Uganda.</p>
           <p class="footer-motto">One Family, One Faith</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Twitter">𝕏</a>
-            <a href="#" aria-label="YouTube">▶</a>
-            <a href="#" aria-label="Instagram">◻</a>
-          </div>
         </div>
         <div class="footer-links">
           <h4>Quick Links</h4>
@@ -206,7 +147,7 @@
         <div class="footer-links">
           <h4>Institutions</h4>
           <ul>
-            <li><a href="farm-school.html">Farm School</a></li>
+            <li><a href="farm-school.html">Ssanje Agricultural Institute</a></li>
             <li><a href="health-centre-overview.html">Health Centre</a></li>
             <li><a href="accommodation.html">Parish Guest Inn</a></li>
             <li><a href="organisations.html">Organisations</a></li>
@@ -274,6 +215,52 @@
       </ul>
     </div>
   </nav>
+
+  <!-- Inline script for media tab switching (works without Vite compilation) -->
+  <script>
+  (function() {
+    var tabs = document.querySelectorAll('.media-tab');
+    var contents = document.querySelectorAll('.media-content');
+
+    function activateTab(tabName) {
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+        if (t.getAttribute('data-tab') === tabName) {
+          t.classList.add('active');
+        }
+      });
+      contents.forEach(function(c) {
+        c.classList.remove('active');
+      });
+      var target = document.getElementById('media-' + tabName);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var tabName = this.getAttribute('data-tab');
+        activateTab(tabName);
+      });
+    });
+
+    // Activate tab from URL hash (e.g. media.html#documents)
+    if (window.location.hash) {
+      var hashTab = window.location.hash.replace('#', '');
+      var matchingTab = document.querySelector('.media-tab[data-tab="' + hashTab + '"]');
+      if (matchingTab) {
+        activateTab(hashTab);
+        setTimeout(function() {
+          var target = document.getElementById('media-' + hashTab);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 200);
+      }
+    }
+  })();
+  </script>
 
   <script type="module" src="./src/main.ts"></script>
 </body>

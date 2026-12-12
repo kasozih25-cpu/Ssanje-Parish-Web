@@ -8,7 +8,7 @@
   <title>Donate - Ssanje Parish</title>
   <link rel="stylesheet" href="public/style.css">
 </head>
-<body>
+<body class="page-donate">
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
@@ -23,7 +23,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="about.html" class="nav-link">About</a></li>
-        <li><a href="farm-school.html" class="nav-link">Farm School</a></li>
+        <li><a href="farm-school.html" class="nav-link">Agricultural Institute</a></li>
         <li><a href="health-centre-overview.html" class="nav-link">Health Centre</a></li>
         <li><a href="accommodation.html" class="nav-link">Accommodation</a></li>
         <li><a href="organisations.html" class="nav-link">Organisations</a></li>
@@ -40,42 +40,6 @@
   <!-- Mobile Navigation Overlay -->
   <div class="nav-overlay" id="nav-overlay"></div>
 
-  <!-- Quick Info Bar -->
-  <div class="quick-info-bar">
-    <div class="container">
-      <div class="quick-info-grid">
-        <div class="quick-info-item">
-          <span class="qi-icon">🕐</span>
-          <div>
-            <h4>Mass Times</h4>
-            <p>Sunday: 7:00 AM &amp; 6:00 PM</p>
-            <p>Wednesday: 6:00 PM</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">👨‍💼</span>
-          <div>
-            <h4>Parish Priest</h4>
-            <p>Rev. Fr. Lawrence Kakooza</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">📍</span>
-          <div>
-            <h4>Location</h4>
-            <p>Kyotera District, Central Uganda</p>
-          </div>
-        </div>
-        <div class="quick-info-item">
-          <span class="qi-icon">📧</span>
-          <div>
-            <h4>Contact</h4>
-            <p>P. O. Box 165, Kyotera, Uganda</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ===== DONATE SECTION ===== -->
   <section class="donate" id="donate">
@@ -87,77 +51,97 @@
       </div>
 
       <div class="donate-options">
-        <h3>I want to support:</h3>
+        <h3>Click on what you want to support — you will be directed to our contact form to complete your request.</h3>
         <div class="donate-grid">
-          <div class="donate-card donate-card-parish">
+          <a href="contact.html?subject=parish" class="donate-card donate-card-parish">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Parish</h4>
               <p>Support parish activities, evangelization, and community programs.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-farm">
+          </a>
+          <a href="contact.html?subject=farm" class="donate-card donate-card-farm">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
-              <h4>Farm School</h4>
+              <h4>Ssanje Agricultural Institute</h4>
               <p>Help provide agricultural training and equip students with practical skills.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-health">
+          </a>
+          <a href="contact.html?subject=health" class="donate-card donate-card-health">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Health Centre</h4>
               <p>Support healthcare services, equipment, and community health outreach.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-inn">
+          </a>
+          <a href="contact.html?subject=accommodation" class="donate-card donate-card-inn">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Guest Inn Development</h4>
               <p>Help improve guest inn facilities for better accommodation and services.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-organisations">
+          </a>
+          <a href="contact.html?subject=organisations" class="donate-card donate-card-organisations">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Organisations</h4>
               <p>Support Audible Voices and GFDI programmes in rehabilitation, agriculture, and community development.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-education">
+          </a>
+          <a href="contact.html?subject=donation" class="donate-card donate-card-education">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Education</h4>
               <p>Provide scholarships and school support for vulnerable children.</p>
             </div>
-          </div>
-          <div class="donate-card donate-card-community">
+          </a>
+          <a href="contact.html?subject=other" class="donate-card donate-card-community">
             <div class="donate-card-overlay"></div>
             <div class="donate-card-content">
               <h4>Community Projects</h4>
               <p>Support various community development initiatives and outreach programs.</p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
 
-      <div class="donate-methods">
-        <h3>How to Donate</h3>
-        <div class="methods-grid">
-          <div class="method-card">
-            <h4>Mobile Money</h4>
-            <p>Send via MTN Mobile Money or Airtel Money to the parish number.</p>
-          </div>
-          <div class="method-card">
+      <div class="payment-details">
+        <h3>Donate Directly</h3>
+        <p class="payment-intro">You can also support our work directly using either payment option below. Please contact us after sending your donation so we can confirm and record it.</p>
+
+        <div class="payment-methods-grid">
+          <div class="payment-card">
             <h4>Bank Transfer</h4>
-            <p>Transfer directly to our parish bank account.</p>
+            <div class="payment-info">
+              <div class="payment-row">
+                <span class="payment-label">Bank:</span>
+                <span class="payment-value">Centenary Bank</span>
+              </div>
+              <div class="payment-row">
+                <span class="payment-label">Account Name:</span>
+                <span class="payment-value">Kiddukanya Coffee Farmers Youth Group</span>
+              </div>
+              <div class="payment-row">
+                <span class="payment-label">Account Number:</span>
+                <span class="payment-value payment-highlight">3204686542</span>
+              </div>
+            </div>
           </div>
-          <div class="method-card">
-            <h4>Contact Us</h4>
-            <p>Reach out to discuss other ways to support our mission.</p>
+
+          <div class="payment-card">
+            <h4>Airtel Money</h4>
+            <div class="payment-info">
+              <div class="payment-row">
+                <span class="payment-label">Number:</span>
+                <span class="payment-value payment-highlight">0702147977</span>
+              </div>
+              <div class="payment-row">
+                <span class="payment-label">Names:</span>
+                <span class="payment-value">Innocent Lugesera</span>
+              </div>
+            </div>
           </div>
         </div>
-        <a href="contact.html" class="btn btn-primary">Get Donation Details</a>
       </div>
     </div>
   </section>
@@ -172,12 +156,6 @@
           </a>
           <p>John the Baptist Ssanje Catholic Parish — A loving faith community in Kyotera, Uganda.</p>
           <p class="footer-motto">One Family, One Faith</p>
-          <div class="social-links">
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="Twitter">𝕏</a>
-            <a href="#" aria-label="YouTube">▶</a>
-            <a href="#" aria-label="Instagram">◻</a>
-          </div>
         </div>
         <div class="footer-links">
           <h4>Quick Links</h4>
@@ -192,7 +170,7 @@
         <div class="footer-links">
           <h4>Institutions</h4>
           <ul>
-            <li><a href="farm-school.html">Farm School</a></li>
+            <li><a href="farm-school.html">Ssanje Agricultural Institute</a></li>
             <li><a href="health-centre-overview.html">Health Centre</a></li>
             <li><a href="accommodation.html">Parish Guest Inn</a></li>
             <li><a href="organisations.html">Organisations</a></li>
