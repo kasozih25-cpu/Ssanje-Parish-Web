@@ -239,29 +239,45 @@ if (subjectParam && subjectSelect) {
 // ===== Contact Form =====
 const contactForm = document.getElementById('contact-form') as HTMLFormElement;
 const formStatus = document.getElementById('form-status') as HTMLElement;
-const submitBtn = contactForm?.querySelector('.btn-submit') as HTMLElement;
+const submitBtn = contactForm?.querySelector('.btn-submit') as HTMLButtonElement;
 
 contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (!submitBtn || !formStatus) return;
 
-  // Show loading state
   submitBtn.classList.add('loading');
+  submitBtn.disabled = true;
   formStatus.className = 'form-status';
   formStatus.style.display = 'none';
 
-  // Simulate form submission
-  await new Promise(resolve => setTimeout(resolve, 1500));
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' },
+    });
+    const result = await response.json().catch(() => null) as { message?: string } | null;
 
-  // Show success message
-  submitBtn.classList.remove('loading');
-  formStatus.className = 'form-status success';
-  formStatus.textContent = '✓ Message sent successfully! We\'ll get back to you within 24 hours.';
-  contactForm.reset();
+    if (!response.ok || !result || typeof result.message !== 'string') {
+      throw new Error(result?.message || 'We could not send your message. Please try again later.');
+    }
 
-  // Clear status after 5 seconds
+    formStatus.className = 'form-status success';
+    formStatus.textContent = result.message;
+    contactForm.reset();
+  } catch (error) {
+    formStatus.className = 'form-status error';
+    formStatus.textContent = error instanceof Error
+      ? error.message
+      : 'We could not send your message. Please try again later.';
+  } finally {
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+  }
+
   setTimeout(() => {
     formStatus.style.display = 'none';
-  }, 5000);
+  }, 7000);
 });
 
 
