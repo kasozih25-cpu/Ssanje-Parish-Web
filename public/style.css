@@ -7460,3 +7460,256 @@ input, textarea, select {
     height: 3px;
   }
 }
+
+/* ===== Home welcome hero refresh ===== */
+.page-home .hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(112px, 15vh, 160px) clamp(24px, 6vw, 88px) 112px;
+}
+
+.page-home .hero-overlay {
+  background:
+    linear-gradient(100deg, rgba(6, 39, 30, 0.94) 0%, rgba(12, 65, 46, 0.8) 47%, rgba(15, 48, 36, 0.38) 100%),
+    linear-gradient(0deg, rgba(6, 29, 25, 0.5), transparent 55%);
+}
+
+.page-home .hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+  width: min(1160px, 100%);
+  max-width: 1160px;
+  text-align: left;
+}
+
+.page-home .hero-copy {
+  min-width: 0;
+}
+
+.page-home .parish-emblem {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 0 18px;
+  border: 1px solid rgba(255, 216, 112, 0.55);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(244, 196, 48, 0.26), rgba(255, 255, 255, 0.12));
+  color: #ffdc79;
+  font-size: 1.8rem;
+  animation: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+.page-home .hero-kicker {
+  margin: 0 0 14px;
+  color: #ffe08a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-home .hero-title {
+  margin-bottom: 18px;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  line-height: 1.04;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+}
+
+.page-home .hero-title span {
+  display: block;
+  color: #ffda70;
+}
+
+.page-home .hero-motto {
+  margin-bottom: 18px;
+  color: #fff0bf;
+  font-size: 1.25rem;
+}
+
+.page-home .hero-welcome {
+  max-width: 600px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.page-home .hero-buttons {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.page-home .hero-buttons .btn-primary {
+  background: linear-gradient(135deg, #f8d66d, #e6b83f);
+  color: #173a2d;
+}
+
+.page-home .hero-buttons .btn-secondary {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.page-home .hero-visual {
+  position: relative;
+  isolation: isolate;
+  padding: 14px 14px 58px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 48% 48% 24px 24px / 34% 34% 24px 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.32);
+  transform: rotate(2deg);
+}
+
+.page-home .hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  top: -18px;
+  right: -18px;
+  width: 88px;
+  height: 88px;
+  border: 2px solid rgba(255, 218, 112, 0.75);
+  border-radius: 50%;
+  content: '';
+}
+
+.page-home .hero-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: clamp(330px, 54vh, 500px);
+  margin: 0;
+  border: 3px solid rgba(255, 255, 255, 0.78);
+  border-radius: 46% 46% 18px 18px / 34% 34% 18px 18px;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+
+.page-home .hero-image-caption {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: #fffdf6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #204b36;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.page-home .hero-image-caption span {
+  color: #c49324;
+  font-size: 1.1rem;
+}
+
+.page-home .hero-slideshow-dots {
+  grid-column: 1;
+  justify-content: flex-start;
+  margin-top: -22px;
+}
+
+.page-home .scroll-indicator {
+  bottom: 26px;
+}
+
+@media (max-width: 768px) {
+  .page-home .hero {
+    padding: 104px 24px 88px;
+  }
+
+  .page-home .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    text-align: center;
+  }
+
+  .page-home .parish-emblem {
+    margin: 0 auto 14px;
+  }
+
+  .page-home .hero-title {
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
+  }
+
+  .page-home .hero-welcome {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .page-home .hero-buttons {
+    justify-content: center;
+  }
+
+  .page-home .hero-visual {
+    width: min(420px, 88%);
+    margin: 0 auto;
+  }
+
+  .page-home .hero-image {
+    height: min(42vh, 320px);
+    min-height: 230px;
+  }
+
+  .page-home .hero-slideshow-dots {
+    grid-column: 1;
+    justify-content: center;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-home .hero {
+    padding: 92px 20px 80px;
+  }
+
+  .page-home .hero-content {
+    gap: 24px;
+  }
+
+  .page-home .hero-kicker {
+    font-size: 0.7rem;
+  }
+
+  .page-home .hero-title {
+    font-size: clamp(2.15rem, 10vw, 2.8rem);
+  }
+
+  .page-home .hero-buttons {
+    align-items: stretch;
+  }
+
+  .page-home .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .page-home .hero-visual {
+    width: min(360px, 94%);
+    padding: 10px 10px 54px;
+  }
+
+  .page-home .hero-image {
+    min-height: 210px;
+  }
+
+  .page-home .hero-image-caption {
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+
+  .page-home .scroll-indicator {
+    display: none;
+  }
+}
