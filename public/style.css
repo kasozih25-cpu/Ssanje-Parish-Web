@@ -347,6 +347,38 @@ input, textarea, select {
   gap: 4px;
 }
 
+.nav-subpage-group {
+  display: none;
+  list-style: none;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-subpage-heading {
+  display: block;
+  padding: 8px 16px 4px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-subpage-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-subpage-link {
+  padding-left: 32px;
+}
+
 .nav-link {
   font-size: 0.88rem;
   font-weight: 500;
@@ -3503,6 +3535,78 @@ input, textarea, select {
 
   .donate-card h4 {
     font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .nav-subpage-group {
+    display: block;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1280px) {
+  .nav-toggle {
+    display: flex;
+    z-index: 1002;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 85%;
+    max-width: 360px;
+    height: 100vh;
+    height: 100dvh;
+    background: white;
+    flex-direction: column;
+    padding: 80px 24px 24px;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    gap: 4px;
+    z-index: 1001;
+    overflow-y: auto;
+    align-items: stretch;
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .nav-link {
+    padding: 14px 16px;
+    font-size: 1rem;
+    border-radius: var(--radius-sm);
+    transition: background 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--accent-subtle);
+  }
+
+  .nav-cta {
+    text-align: center;
+    margin-top: 8px;
+    padding: 14px 20px;
+  }
+
+  .nav-toggle.active .hamburger:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav-toggle.active .hamburger:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active .hamburger:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
   }
 }
 

@@ -2,8 +2,55 @@
 const navbar = document.getElementById('navbar');
 const navToggle = document.getElementById('nav-toggle') as HTMLButtonElement | null;
 const navLinks = document.getElementById('nav-links');
+const additionalNavigationGroups = [
+  {
+    heading: 'Health Centre Pages',
+    links: [
+      { label: 'Services', href: 'health-centre-services.html' },
+      { label: 'People', href: 'health-centre-people.html' },
+      { label: 'Facilities', href: 'health-centre-facilities.html' },
+    ],
+  },
+  {
+    heading: 'Organisation Pages',
+    links: [
+      { label: 'Audible Voices', href: 'organisations-audible-voices.html' },
+      { label: 'GFDI', href: 'organisations-gfdi.html' },
+      { label: 'Values & Objectives', href: 'organisations-values.html' },
+      { label: 'Get Involved', href: 'organisations-involve.html' },
+    ],
+  },
+];
+
+if (navLinks) {
+  additionalNavigationGroups.forEach(group => {
+    const groupItem = document.createElement('li');
+    groupItem.className = 'nav-subpage-group';
+
+    const heading = document.createElement('span');
+    heading.className = 'nav-subpage-heading';
+    heading.textContent = group.heading;
+    groupItem.appendChild(heading);
+
+    const groupLinks = document.createElement('ul');
+    groupLinks.className = 'nav-subpage-links';
+    group.links.forEach(page => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = page.href;
+      link.className = 'nav-link nav-subpage-link';
+      link.textContent = page.label;
+      item.appendChild(link);
+      groupLinks.appendChild(item);
+    });
+    groupItem.appendChild(groupLinks);
+    navLinks.appendChild(groupItem);
+  });
+}
+
 const navLinkElements = document.querySelectorAll('.nav-link');
 const navOverlay = document.getElementById('nav-overlay');
+const mobileNavigationQuery = window.matchMedia('(max-width: 1280px)');
 
 // Scroll effect for navbar
 window.addEventListener('scroll', () => {
@@ -23,10 +70,11 @@ function setMobileMenuOpen(isOpen: boolean): void {
   navToggle.type = 'button';
   navToggle.setAttribute('aria-controls', navLinks.id);
   navToggle.setAttribute('aria-expanded', String(isOpen));
+  navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
   navToggle.classList.toggle('active', isOpen);
   navLinks.classList.toggle('open', isOpen);
-  navLinks.setAttribute('aria-hidden', String(!isOpen && window.matchMedia('(max-width: 768px)').matches));
-  navLinks.inert = !isOpen && window.matchMedia('(max-width: 768px)').matches;
+  navLinks.setAttribute('aria-hidden', String(!isOpen && mobileNavigationQuery.matches));
+  navLinks.inert = !isOpen && mobileNavigationQuery.matches;
   if (navOverlay) navOverlay.classList.toggle('active', isOpen);
   document.body.style.overflow = isOpen ? 'hidden' : '';
 }
@@ -78,18 +126,12 @@ document.addEventListener('keydown', (e) => {
 });
 
 /*
- * Keep menu state synchronized when switching between the mobile drawer and
+ * Keep menu state synchronized when switching between the compact drawer and
  * desktop navigation, where the links are always visible.
  */
-const mobileNavigationQuery = window.matchMedia('(max-width: 768px)');
-mobileNavigationQuery.addEventListener('change', event => {
+mobileNavigationQuery.addEventListener('change', () => {
   if (navLinks && navToggle) {
-    navToggle.setAttribute('aria-expanded', 'false');
-    navLinks.classList.remove('open');
-    navLinks.setAttribute('aria-hidden', String(event.matches));
-    navLinks.inert = event.matches;
-    if (navOverlay) navOverlay.classList.remove('active');
-    document.body.style.overflow = '';
+    setMobileMenuOpen(false);
   }
 });
 
